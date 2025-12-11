@@ -28,7 +28,7 @@ def validate_youtube(user):
         'priority': "u=0, i"
     }
 
-    status_validate(url, 404, 200, headers=headers, follow_redirects=True)
+    return status_validate(url, 404, 200, headers=headers, follow_redirects=True)
 
 
 if __name__ == "__main__":

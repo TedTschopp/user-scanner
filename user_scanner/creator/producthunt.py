@@ -11,7 +11,7 @@ def validate_producthunt(user):
         'Accept-Language': "en-US,en;q=0.9",
     }
 
-    status_validate(url, 404, 200, headers=headers, follow_redirects=True)
+    return status_validate(url, 404, 200, headers=headers, follow_redirects=True)
 
 if __name__ == "__main__":
     user = input("Username?: ").strip()

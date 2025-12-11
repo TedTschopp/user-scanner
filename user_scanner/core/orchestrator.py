@@ -158,7 +158,7 @@ def status_validate(url: str, available: int | List[int], taken: int | List[int]
             return Result.available()
         elif taken_value:
             return Result.taken()
-        return Result.error("Status didn't match. Report this on Github.")
+        return Result.error(f"Status {status} didn't match any expected available/taken codes. Report this on Github.")
 
     return generic_validate(url, inner, **kwargs)
 
@@ -171,11 +171,12 @@ def generate_permutations(username, pattern, limit=None):
 
     chars = list(pattern)
 
-    # generate permutations of length 1 → len(chars)
+    # generate permutations of length 1  len(chars)
     for r in range(1, len(chars) + 1):
         for combo in permutations(chars, r):
             permutations_set.add(username + ''.join(combo))
             if limit and len(permutations_set) >= limit:
-                return list(permutations_set)[:limit]
+                # Return a deterministic subset when hitting the limit
+                return sorted(permutations_set)[:limit]
 
     return sorted(permutations_set)
